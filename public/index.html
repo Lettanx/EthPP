@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="app_title">Retro Profil Fotoğrafı Oluşturucu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="intro-screen">
+        <img id="start-btn-icon" src="images/start-icon.png" alt="Start">
+    </div>
+    <div class="desktop hidden">
+        <div class="taskbar">
+            <div class="start-menu" id="start-menu-button">
+                <img src="images/ethereum-logo.png" alt="logo" class="start-logo">
+                <span class="start-text" data-key="start_button">Başlat</span>
+            </div>
+            <div class="taskbar-right">
+                <select id="language-selector" class="retro-select">
+                    <option value="tr">Türkçe</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </div>
+        <div class="start-menu-panel hidden" id="start-menu-panel">
+            <div id="start-menu-image-container">
+                <img src="images/start-menu-image.png" alt="Başlat Menüsü Görseli">
+            </div>
+            <ul>
+                <li>
+                    <button id="toggle-window-btn" class="menu-item" data-key="profile_photo_creator">
+                        Profil Fotoğrafı Oluşturucu
+                    </button>
+                </li>
+                <li>
+                    <button id="toggle-game-btn" class="menu-item" data-key="ethereum_game">
+                        Ethereum Oyunu
+                    </button>
+                </li>
+                <li>
+                    <a href="https://x.com/mc3bir" target="_blank" rel="noopener noreferrer" class="menu-item" data-key="contact">
+                        İletişim
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="window hidden" id="main-window">
+            <div class="title-bar">
+                <div class="title-bar-text" data-key="profile_photo_creator">Profil Fotoğrafı Oluşturucu</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Kapat" id="close-window-btn">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p data-key="main_window_text">Bir fotoğraf yükleyerek EthOS profil fotoğrafınızı oluşturun.</p>
+                <div class="field-row">
+                    <label for="file-upload" data-key="upload_photo_label">1. Fotoğraf Yükle:</label>
+                    <input type="file" id="file-upload" accept="image/*">
+                </div>
+                <div class="preview-area">
+                    <div id="image-container">
+                        <img id="uploaded-photo" style="display: none;">
+                        <div id="logo-container" class="hidden">
+                            <img id="logo-overlay" src="images/overlay-logo.jpg">
+                            <div class="resize-handle top-left"></div>
+                            <div class="resize-handle top-right"></div>
+                            <div class="resize-handle bottom-left"></div>
+                            <div class="resize-handle bottom-right"></div>
+                            <div class="rotate-handle"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="field-row">
+                    <button class="retro-button" id="download-btn" disabled data-key="download_button">2. İndir</button>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="game-window">
+            <div class="title-bar">
+                <div class="title-bar-text" data-key="ethereum_game">Ethereum Oyunu</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Kapat" id="close-game-btn">X</button>
+                </div>
+            </div>
+            <div class="window-body" style="padding: 0; display: flex; justify-content: center; align-items: center;">
+                <canvas id="game-canvas" width="500" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <audio id="start-sound" src="audio/windows.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>

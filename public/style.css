@@ -1,0 +1,272 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: black;
+    background-color: #000;
+    overflow: hidden;
+}
+#intro-screen {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    background-color: #000;
+    transition: opacity 0.5s ease-out;
+}
+#start-btn-icon {
+    width: 100px;
+    height: 100px;
+    transition: transform 0.2s ease;
+}
+#start-btn-icon:hover { transform: scale(1.1); }
+.hidden { display: none !important; }
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background-color: #97abf3; 
+    background-image: url('images/Gemini_Generated_Image_g1r0bgg1r0bgg1r0.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 250px;
+}
+.taskbar {
+    background-color: #c0c0c0;
+    border-top: 2px solid #fff;
+    padding: 3px 5px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    z-index: 20;
+    justify-content: space-between;
+}
+.start-menu {
+    display: flex;
+    align-items: center;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    padding: 2px 8px 2px 4px;
+    cursor: pointer;
+    width: 120px;
+    justify-content: center;
+}
+.start-menu:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+}
+.start-logo { height: 20px; margin-right: 6px; }
+.start-text { font-weight: bold; font-size: 14px; }
+.taskbar-right {
+    display: flex;
+    align-items: center;
+}
+.retro-select {
+    background-color: #c0c0c0;
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    padding: 2px 5px;
+    margin-right: 5px;
+}
+.window {
+    background-color: #c0c0c0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    width: 500px;
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+#game-window {
+    width: 600px;
+}
+.title-bar {
+    background-color: #000080;
+    color: white;
+    padding: 3px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: grab;
+}
+.title-bar:active { cursor: grabbing; }
+.title-bar-controls { display: flex; }
+.title-bar-controls button {
+    background-color: #c0c0c0;
+    border: 1px solid black;
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    margin-left: 2px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 14px;
+}
+.window-body { padding: 10px; }
+.field-row { margin-bottom: 10px; }
+.retro-button {
+    background-color: #c0c0c0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.retro-button:active {
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+}
+#file-upload {
+    background-color: #fff;
+    border: 1px solid #808080;
+    padding: 2px;
+    width: 80%;
+}
+.preview-area {
+    margin-top: 20px;
+    text-align: center;
+    border: 1px dashed #808080;
+    padding: 5px;
+    height: 300px;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+#image-container {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+#uploaded-photo {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    width: auto;
+    height: auto;
+}
+#logo-container {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform: translate(-50%, -50%);
+}
+#logo-container:hover,
+#logo-container.active {
+    outline: 1px dashed #000080;
+}
+#logo-overlay {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.resize-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #c0c0c0;
+    border: 1px solid #808080;
+    z-index: 10;
+}
+.resize-handle.top-left { top: -5px; left: -5px; cursor: nwse-resize; }
+.resize-handle.top-right { top: -5px; right: -5px; cursor: nesw-resize; }
+.resize-handle.bottom-left { bottom: -5px; left: -5px; cursor: nesw-resize; }
+.resize-handle.bottom-right { bottom: -5px; right: -5px; cursor: nwse-resize; }
+.rotate-handle {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 15px;
+    background-color: #c0c0c0;
+    border: 1px solid #808080;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+.start-menu-panel {
+    position: absolute;
+    background-color: #c0c0c0;
+    border-top: 2px solid #fff;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #808080;
+    border-right: 2px solid #808080;
+    width: 250px;
+    padding: 4px;
+    z-index: 25;
+}
+.start-menu-panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#start-menu-image-container {
+    width: 100%;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #808080;
+}
+#start-menu-image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.menu-item {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    text-align: left;
+    background: none;
+    border: 1px solid transparent;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.menu-item:hover {
+    background-color: #000080;
+    color: white;
+}
+#game-canvas {
+    background-color: #f7f7f7;
+    border: 2px inset #c0c0c0;
+    width: 100%;
+    height: 100%;
+}
+#game-window .window-body {
+    padding: 0;
+}
